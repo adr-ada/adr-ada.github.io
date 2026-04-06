@@ -1,10 +1,10 @@
 
-import cat0 from './assets/87f375d0f795803940a0c4e1f2f3e2be.gif'
-import cat1 from './assets/pa-ti-bb.gif';
-import cat2 from './assets/30731df1cdd458e17e2146a90d7c6b7c.gif'
-import cat3 from './assets/giphy.gif'
-import yay from './assets/yay-kitty.gif'
-import sadcat from './assets/cat-sad.gif'
+import cat0 from './assets/react.svg'
+import cat1 from './assets/react.svg'
+import cat2 from './assets/react.svg'
+import cat3 from './assets/react.svg'
+import yay from './assets/react.svg'
+import sadcat from './assets/react.svg'
 import { useState } from 'react';
 
 const Newpage = () => {
