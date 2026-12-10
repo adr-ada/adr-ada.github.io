@@ -29,7 +29,7 @@ const Projects = () => {
                         key={project.id}
                         className="h-[460px] w-full overflow-hidden grid grid-rows-[auto_1fr]"
                     >
-                        <CardHeader className="h-[120px]">
+                        <CardHeader className="min-h-[120px]">
                             <CardTitle className="text-3xl font-bold">
                                 {project.name}
                             </CardTitle>

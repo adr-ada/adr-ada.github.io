@@ -35,13 +35,13 @@ const MainBody = () => {
     ];
     return (
         <>
-            <div className="flex flex-col items-start px-6 lg:ml-[33%] py-10">
+            <div className="flex flex-col items-start px-6  py-10">
                 <h1 className="text-3xl font-bold pb-5">
                     About Me
                 </h1>
                 <p className="max-w-2xl text-left">Hi, I am a third-year student at Simon Fraser University majoring in Computing Science. I am currently interning at the Canada Revenue Agency.</p>
             </div>
-            <div className="flex flex-col items-start px-6 lg:ml-[33%]">
+            <div className="flex flex-col items-start px-6">
                 <h1 className="text-3xl font-bold">
                     Experience
                 </h1>
