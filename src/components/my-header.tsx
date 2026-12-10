@@ -16,9 +16,9 @@ const Header = () => {
     }
     return (
         <>
-            <div className="border-grid w-screen border-b px-4 md:px-6 border-neutral-700 dark:border-neutral-700 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-                <div className="flex flex-1 h-14 items-center justify-between">
-                    <h1 className="text-3xl font-bold whitespace-nowrap">Adriel Adasa</h1>
+            <div className="border-grid w-full border-b border-neutral-700 dark:border-neutral-700 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+                <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-2 px-6 py-3 sm:h-14 sm:flex-row sm:justify-between sm:gap-0 sm:py-0">
+                    <h1 className="text-2xl font-bold whitespace-nowrap sm:text-3xl">Adriel Adasa</h1>
                     <nav className="flex items-center gap-0.5">
                         <Link to="/" aria-current={location.pathname === "/" ? "page" : undefined}>
                             <Button

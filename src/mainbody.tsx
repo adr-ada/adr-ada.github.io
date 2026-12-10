@@ -35,13 +35,13 @@ const MainBody = () => {
     ];
     return (
         <>
-            <div className="flex flex-col items-start px-6  py-10">
+            <div className="mx-auto flex w-full max-w-xl flex-col items-start px-6 py-10">
                 <h1 className="text-3xl font-bold pb-5">
                     About Me
                 </h1>
                 <p className="max-w-2xl text-left">Hi, I am a third-year student at Simon Fraser University majoring in Computing Science. I am currently interning at the Canada Revenue Agency.</p>
             </div>
-            <div className="flex flex-col items-start px-6">
+            <div className="mx-auto flex w-full max-w-xl flex-col items-start px-6">
                 <h1 className="text-3xl font-bold">
                     Experience
                 </h1>
@@ -70,7 +70,7 @@ const MainBody = () => {
                 <h1 className="text-3xl font-bold py-10">
                     Projects at a glance
                 </h1>
-                <Carousel className="w-full max-w-xl mx-auto px-10">
+                <Carousel className="mx-auto w-full max-w-xl px-6">
                     <CarouselContent>
                         {projectList.map((project) => (
                             <CarouselItem>
