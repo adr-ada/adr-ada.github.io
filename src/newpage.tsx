@@ -1,10 +1,10 @@
 
-import cat0 from './assets/react.svg'
-import cat1 from './assets/react.svg'
-import cat2 from './assets/react.svg'
-import cat3 from './assets/react.svg'
-import yay from './assets/react.svg'
-import sadcat from './assets/react.svg'
+import cat0 from './assets/pa-ti-bb.gif'
+import cat1 from './assets/nose.jpg'
+import cat2 from './assets/04094eba4f7161b0231335a03dcce3c5.jpg'
+import cat3 from './assets/6b680l.jpg'
+import yay from './assets/kitty.gif'
+import sadcat from './assets/cat-sad.gif'
 import { useState } from 'react';
 
 const Newpage = () => {
@@ -25,7 +25,7 @@ const Newpage = () => {
             setTitle("I didn't think you were gonna fold this quickly");
             setShowYayMessage(true);
         } else {
-            setTitle("YAY !!! I LOVE YOU SO MUCH !!!")
+            setTitle("YAY !!! I LOVE YOU SO MUCH !!! HAPPY THREE MONTH ANNIVERSARY !!")
         }
         setImageSrc(yay)
         //setImageSrc(cat2); // Change the image when Yes is clicked
@@ -65,7 +65,7 @@ const Newpage = () => {
     return (
         <div className="flex flex-col items-center justify-center min-h-screen">
             {title}
-            {showYayMessage && <h2>YAYYY !!! I LOVE YOU !!!</h2>}
+            {showYayMessage && <h2>YAY !!! I LOVE YOU SO MUCH !!! HAPPY THREE MONTH ANNIVERSARY !!</h2>}
             <div className="flex justify-center py-8">
                 <img src={imageSrc} alt="cat" className="max-w-60 h-auto" />
             </div>

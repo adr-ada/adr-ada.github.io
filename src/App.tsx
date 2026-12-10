@@ -2,7 +2,7 @@ import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import './App.css'
 import Header from '@/components/my-header'
 import { ThemeProvider } from "@/components/theme-provider"
-import Newpage from './newpage';
+// import Newpage from './newpage';
 import Projects from './Projects';
 import MainBody from './mainbody';
 
@@ -28,7 +28,7 @@ function MainContent() {
       <Routes>
         {<Route path="/" element={<><MainBody /></>} />}
         {<Route path="/projects" element={<Projects />} />}
-        {<Route path="/newpage" element={<Newpage />} />}
+        {/* {<Route path="/newpage" element={<Newpage />} />} */}
       </Routes>
     </>
   );

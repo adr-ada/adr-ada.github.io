@@ -2,7 +2,7 @@
 import { Button } from "./ui/button";
 import { Github, Linkedin } from "lucide-react"
 import { ModeToggle } from "./mode-toggle";
-import Rachael from "./newpage";
+// import Rachael from "./newpage";
 
 import { Link, useLocation } from 'react-router-dom'
 
@@ -48,7 +48,6 @@ const Header = () => {
                             <Linkedin />
                         </Button>
                         <ModeToggle />
-                        <Rachael />
                     </nav>
                 </div>
             </div >
