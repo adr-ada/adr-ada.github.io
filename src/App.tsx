@@ -1,20 +1,9 @@
-import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import './App.css'
 import Header from '@/components/my-header'
 import { ThemeProvider } from "@/components/theme-provider"
-import Tassy from './components/for-tassy';
-import TassysPage from './tassyspage';
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuIndicator,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-  NavigationMenuViewport,
-} from "@/components/ui/navigation-menu"
-import Projects from './projects';
+import Projects from './Projects';
+import MainBody from './mainbody';
 
 function App() {
 
@@ -29,18 +18,15 @@ function App() {
   )
 }
 function MainContent() {
-  const location = useLocation();
-  const showHeader = location.pathname !== '/tassyspage';
 
   return (
     <>
-      <div className="sticky top-0">{showHeader && <Header />}</div>
+      <div className="sticky top-0">
+        <Header />
+      </div>
       <Routes>
-        <>
-          {<Route path="/website" element={<main />} />}
-          {<Route path="/projects" element={<Projects />} />}
-          {/* <Route path="/tassyspage" element={<TassysPage />} /> */}
-        </>
+        <Route path="/" element={<MainBody />} />
+        {<Route path="/projects" element={<Projects />} />}
       </Routes>
     </>
   );
