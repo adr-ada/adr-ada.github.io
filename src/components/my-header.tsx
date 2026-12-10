@@ -16,25 +16,25 @@ const Header = () => {
     }
     return (
         <>
-            <div className="border-grid w-screen border-b px-4 md:px-60 border-neutral-700 dark:border-neutral-700 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+            <div className="border-grid w-screen border-b px-4 md:px-6 border-neutral-700 dark:border-neutral-700 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
                 <div className="flex flex-1 h-14 items-center justify-between">
                     <h1 className="text-3xl font-bold whitespace-nowrap">Adriel Adasa</h1>
                     <nav className="flex items-center gap-0.5">
-                        <Link to="/">
+                        <Link to="/" aria-current={location.pathname === "/" ? "page" : undefined}>
                             <Button
                                 variant="ghost"
                                 size="icon"
                                 className={`h-8 w-16 px-0 border border-transparent hover:border-transparent bg-transparent hover:bg-zinc-200 focus-visible:bg-transparent ${location.pathname === "/"
-                                    ? "text-black dark:text-white"
+                                    ? "bg-zinc-200 text-black dark:bg-zinc-800 dark:text-white"
                                     : "text-neutral-400"
                                     }`}
                             >
                                 Home
                             </Button>
                         </Link>
-                        <Link to="/projects">
+                        <Link to="/projects" aria-current={location.pathname === "/projects" ? "page" : undefined}>
                             <Button variant="ghost" size="icon" className={`h-8 w-16 px-0 border border-transparent hover:border-transparent bg-transparent hover:bg-zinc-200 focus-visible:bg-transparent ${location.pathname === "/projects"
-                                ? "text-black dark:text-white"
+                                ? "bg-zinc-200 text-black dark:bg-zinc-800 dark:text-white"
                                 : "text-neutral-400"
                                 }`}
                             >

@@ -27,10 +27,10 @@ const Projects = () => {
                 {projectList.map((project) => (
                     <Card
                         key={project.id}
-                        className="h-[460px] w-full overflow-hidden grid grid-rows-[auto_1fr]"
+                        className="min-h-[460px] w-full grid grid-rows-[120px_auto]"
                     >
-                        <CardHeader className="min-h-[120px]">
-                            <CardTitle className="text-3xl font-bold">
+                        <CardHeader>
+                            <CardTitle className="text-2xl font-bold">
                                 {project.name}
                             </CardTitle>
                         </CardHeader>
