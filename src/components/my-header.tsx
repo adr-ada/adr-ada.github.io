@@ -18,14 +18,14 @@ const Header = () => {
         <>
             <div className="border-grid w-full border-b border-neutral-700 dark:border-neutral-700 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
                 <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-2 px-6 py-3 sm:h-14 sm:flex-row sm:justify-between sm:gap-0 sm:py-0">
-                    <h1 className="text-2xl font-bold whitespace-nowrap sm:text-3xl">Adriel Adasa</h1>
+                    <h1 className="metallic-heading text-2xl font-bold whitespace-nowrap sm:text-3xl">Adriel Adasa</h1>
                     <nav className="flex items-center gap-0.5">
                         <Link to="/" aria-current={location.pathname === "/" ? "page" : undefined}>
                             <Button
                                 variant="ghost"
                                 size="icon"
                                 className={`h-8 w-16 px-0 border border-transparent hover:border-transparent bg-transparent hover:bg-zinc-200 focus-visible:bg-transparent ${location.pathname === "/"
-                                    ? "bg-zinc-200 text-black dark:bg-zinc-800 dark:text-white"
+                                    ? "chrome-nav-outline bg-zinc-200 text-black dark:bg-zinc-800 dark:text-white"
                                     : "text-neutral-400"
                                     }`}
                             >
@@ -34,7 +34,7 @@ const Header = () => {
                         </Link>
                         <Link to="/projects" aria-current={location.pathname === "/projects" ? "page" : undefined}>
                             <Button variant="ghost" size="icon" className={`h-8 w-16 px-0 border border-transparent hover:border-transparent bg-transparent hover:bg-zinc-200 focus-visible:bg-transparent ${location.pathname === "/projects"
-                                ? "bg-zinc-200 text-black dark:bg-zinc-800 dark:text-white"
+                                ? "chrome-nav-outline bg-zinc-200 text-black dark:bg-zinc-800 dark:text-white"
                                 : "text-neutral-400"
                                 }`}
                             >

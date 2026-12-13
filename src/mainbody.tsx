@@ -36,13 +36,13 @@ const MainBody = () => {
     return (
         <>
             <div className="mx-auto flex w-full max-w-xl flex-col items-start px-6 py-10">
-                <h1 className="text-3xl font-bold pb-5">
+                <h1 className="metallic-heading text-3xl font-bold pb-5">
                     About Me
                 </h1>
                 <p className="max-w-2xl text-left">Hi, I am a third-year student at Simon Fraser University majoring in Computing Science. I am currently interning at the Canada Revenue Agency.</p>
             </div>
             <div className="mx-auto flex w-full max-w-xl flex-col items-start px-6">
-                <h1 className="text-3xl font-bold">
+                <h1 className="metallic-heading text-3xl font-bold">
                     Experience
                 </h1>
                 <div className="max-w-2xl text-left">
@@ -53,7 +53,7 @@ const MainBody = () => {
                         </>
                     ))}
                 </div>
-                <h1 className="text-3xl font-bold pt-10">
+                <h1 className="metallic-heading text-3xl font-bold pt-10">
                     Education
                 </h1>
                 <div className="max-w-2xl text-left">
@@ -67,7 +67,7 @@ const MainBody = () => {
                 </div>
             </div>
             <div>
-                <h1 className="text-3xl font-bold py-10">
+                <h1 className="metallic-heading text-3xl font-bold py-10">
                     Projects at a glance
                 </h1>
                 <Carousel className="mx-auto w-full max-w-xl px-6">

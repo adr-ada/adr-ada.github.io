@@ -21,7 +21,7 @@ const Projects = () => {
     // https://github.com/simeydotme/pokemon-cards-css
     return (
         <div className="flex flex-col pb-16 overflow-x-hidden">
-            <h1 className="py-10 text-3xl font-bold">My Projects</h1>
+            <h1 className="metallic-heading py-10 text-3xl font-bold">My Projects</h1>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-6 max-w-[1200px] mx-auto w-full">
                 {projectList.map((project) => (
