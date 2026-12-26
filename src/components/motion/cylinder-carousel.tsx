@@ -45,10 +45,10 @@ const MAX_FLICK_ITEMS = 6;
 
 export interface CylinderCarouselProps {
   children: ReactNode;
-  /** Max item box size in px (square) at full size, i.e. at the container
-   * edge. Balls shrink below this automatically so the row keeps breathing
-   * room in narrow containers. */
+  /** Item box size in px (square) at full size. */
   itemSize?: number;
+  /** Keep items at itemSize instead of shrinking them to fit the container. */
+  fixedItemSize?: boolean;
   /** How many item slots span the container width. */
   visibleItems?: number;
   /** "concave" (default): inside of the cylinder - center ball smallest and
@@ -195,6 +195,7 @@ function CarouselBall({
 export function CylinderCarousel({
   children,
   itemSize = 200,
+  fixedItemSize = false,
   visibleItems = 5,
   variant = "concave",
   minScale = 0.55,
@@ -228,13 +229,14 @@ export function CylinderCarousel({
   }, []);
   // Sized so `visibleItems` balls sit fully in frame and the next one out on
   // each side straddles the container edge, half visible.
-  const stageWidth = width || 800;
+  const measuredWidth = width || 800;
+  const stageWidth = fixedItemSize
+    ? Math.max(measuredWidth, itemSize * (visibleItems + 1))
+    : measuredWidth;
   const halfWidth = stageWidth / 2;
   const edgeOffset = (visibleItems + 1) / 2;
 
-  // Fit: the resting row's diameters may take at most ~66% of the stage - the
-  // rest is air between balls plus the half-visible ball on each edge.
-  // `itemSize` only caps the result.
+  // In responsive mode, leave room for the row and the half-visible edge items.
   const convex = variant === "convex";
   let scaleSum = 0;
   for (let i = 0; i < visibleItems; i++) {
@@ -243,7 +245,9 @@ export function CylinderCarousel({
       ? 1 - (1 - minScale) * t
       : minScale + (1 - minScale) * t;
   }
-  const size = Math.min(itemSize, (stageWidth * 0.65) / scaleSum);
+  const size = fixedItemSize
+    ? itemSize
+    : Math.min(itemSize, (stageWidth * 0.65) / scaleSum);
 
   const gap = stageWidth / (visibleItems + 1);
   const arc = arcProp ?? size * 0.35;

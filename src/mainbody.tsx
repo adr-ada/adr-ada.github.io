@@ -67,6 +67,7 @@ const MainBody = () => {
                         <CylinderCarousel
                             variant="convex"
                             itemSize={280}
+                            fixedItemSize
                             visibleItems={3}
                             height={280}
                             dragSpeed={0.65}
