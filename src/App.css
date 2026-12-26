@@ -3,14 +3,22 @@
 @tailwind utilities;
 
 #root {
+  min-height: 100vh;
   text-align: center;
+  background-color: var(--color-background, #ffffff);
 }
 
 .dark {
+  background-color: #000000;
   --color-background: #000000;
   --color-text: #ffffff;
   --color-primary: #1a73e8;
   --color-secondary: #ff5722;
+}
+
+.dark body,
+.dark #root {
+  background-color: #000000;
 }
 
 .light {

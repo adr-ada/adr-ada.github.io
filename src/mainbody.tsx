@@ -63,12 +63,12 @@ const MainBody = () => {
                     Projects at a glance
                 </h1>
                 <div className="mx-auto w-full max-w-6xl px-6">
-                    <div className="w-full rounded-3xl py-6 [clip-path:inset(0_round_1.5rem)]">
+                    <div className="w-full rounded-3xl pt-6 [clip-path:inset(0_round_1.5rem)]">
                         <CylinderCarousel
                             variant="convex"
                             itemSize={280}
                             visibleItems={3}
-                            height={360}
+                            height={280}
                             dragSpeed={0.65}
                             wheelSpeed={0.65}
                             autoRotate
@@ -92,9 +92,6 @@ const MainBody = () => {
                             ))}
                         </CylinderCarousel>
                     </div>
-                    <p className="pb-8 text-center text-xs text-zinc-500">
-                        Drag, scroll, or use arrow keys to roll
-                    </p>
                 </div>
             </div>
         </>
