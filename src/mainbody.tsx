@@ -1,15 +1,7 @@
-import {
-    Carousel,
-    CarouselContent,
-    CarouselItem,
-    CarouselNext,
-    CarouselPrevious,
-} from "@/components/ui/carousel"
+import { CylinderCarousel } from "@/components/motion/cylinder-carousel"
 import {
     Card,
     CardContent,
-    CardDescription,
-    // CardFooter,
     CardHeader,
     CardTitle,
 } from "@/components/ui/card"
@@ -70,23 +62,40 @@ const MainBody = () => {
                 <h1 className="text-3xl font-bold py-10">
                     Projects at a glance
                 </h1>
-                <Carousel className="mx-auto w-full max-w-xl px-6">
-                    <CarouselContent>
-                        {projectList.map((project) => (
-                            <CarouselItem>
-                                <Card className="h-72" key={project.id}>
-                                    <CardHeader className="h-[100px]">
-                                        <CardTitle className="text-3xl font-bold">{project.name}</CardTitle>
+                <div className="mx-auto w-full max-w-6xl px-6">
+                    <div className="w-full rounded-3xl py-6 [clip-path:inset(0_round_1.5rem)]">
+                        <CylinderCarousel
+                            variant="convex"
+                            itemSize={280}
+                            visibleItems={3}
+                            height={360}
+                            dragSpeed={0.65}
+                            wheelSpeed={0.65}
+                            autoRotate
+                            autoRotateSpeed={0.12}
+                            className="w-full"
+                        >
+                            {projectList.map((project) => (
+                                <Card
+                                    key={project.id}
+                                    className="absolute left-1/2 top-1/2 flex h-[65%] w-full -translate-x-1/2 -translate-y-1/2 flex-col justify-center overflow-hidden rounded-xl text-center"
+                                >
+                                    <CardHeader className="px-4 pb-2 pt-5">
+                                        <CardTitle className="text-base font-bold leading-tight sm:text-xl">
+                                            {project.name}
+                                        </CardTitle>
                                     </CardHeader>
-                                    <CardDescription></CardDescription>
-                                    <CardContent>{project.description}</CardContent>
+                                    <CardContent className="px-4 pb-5 pt-0 text-sm">
+                                        {project.description}
+                                    </CardContent>
                                 </Card>
-                            </CarouselItem>
-                        ))}
-                    </CarouselContent>
-                    <CarouselPrevious />
-                    <CarouselNext />
-                </Carousel>
+                            ))}
+                        </CylinderCarousel>
+                    </div>
+                    <p className="pb-8 text-center text-xs text-zinc-500">
+                        Drag, scroll, or use arrow keys to roll
+                    </p>
+                </div>
             </div>
         </>
     )

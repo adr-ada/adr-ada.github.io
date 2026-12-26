@@ -61,6 +61,8 @@ export interface CylinderCarouselProps {
   /** Items rolled per item-width dragged - above 1 the wall outruns the
    * pointer, which reads as a lighter, freer roll. */
   dragSpeed?: number;
+  /** Scale of wheel- and trackpad-driven rolling. */
+  wheelSpeed?: number;
   /** Curve depth in px: for concave, how far the edge balls ride above the
    * center one (valley); for convex, how far below (arch). 0 = flat line.
    * Defaults to 35% of the item size. */
@@ -197,6 +199,7 @@ export function CylinderCarousel({
   variant = "concave",
   minScale = 0.55,
   dragSpeed = 1.5,
+  wheelSpeed = 1,
   arc: arcProp,
   snap = true,
   autoRotate = false,
@@ -289,13 +292,20 @@ export function CylinderCarousel({
         scroll.set(to);
         return;
       }
-      glideRef.current = animate(scroll, to, {
+      let controls: AnimationPlaybackControls | null = null;
+      controls = animate(scroll, to, {
         type: "spring",
         ...GLIDE_SPRING,
         velocity,
         restDelta: 0.001,
         restSpeed: 0.005,
+        onComplete: () => {
+          if (glideRef.current === controls) {
+            glideRef.current = null;
+          }
+        },
       });
+      glideRef.current = controls;
     },
     [scroll, stopGlide, reduce],
   );
@@ -380,14 +390,14 @@ export function CylinderCarousel({
       stopGlide();
       const delta =
         Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-      scroll.set(scroll.get() + delta / gap);
+      scroll.set(scroll.get() + (delta * wheelSpeed) / gap);
       if (wheelSettleRef.current) window.clearTimeout(wheelSettleRef.current);
       wheelSettleRef.current = window.setTimeout(
         () => settle(scroll.getVelocity()),
         140,
       );
     },
-    [scroll, gap, settle, stopGlide],
+    [scroll, gap, settle, stopGlide, wheelSpeed],
   );
 
   useEffect(
