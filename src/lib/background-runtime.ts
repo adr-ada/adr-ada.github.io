@@ -395,6 +395,9 @@ const put = (
 
 const compile = (gl: WebGL2RenderingContext, body: string): Pass => {
   const program = gl.createProgram();
+  if (!program) {
+    throw new Error("no program");
+  }
   for (const [type, source] of [
     [gl.VERTEX_SHADER, VERTEX],
     [gl.FRAGMENT_SHADER, PRELUDE + body],
@@ -575,6 +578,9 @@ const start = (
     const float = context.getExtension("EXT_color_buffer_float");
     targets = [0, 1].map(() => {
       const texture = context.createTexture();
+      if (!texture) {
+        throw new Error("no simulation texture");
+      }
       context.bindTexture(context.TEXTURE_2D, texture);
       context.texImage2D(
         context.TEXTURE_2D,
@@ -596,6 +602,10 @@ const start = (
         context.texParameteri(context.TEXTURE_2D, name, value);
       }
       const fbo = context.createFramebuffer();
+      if (!fbo) {
+        context.deleteTexture(texture);
+        throw new Error("no simulation framebuffer");
+      }
       context.bindFramebuffer(context.FRAMEBUFFER, fbo);
       context.framebufferTexture2D(
         context.FRAMEBUFFER,

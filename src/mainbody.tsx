@@ -66,10 +66,11 @@ const MainBody = () => {
                     <div className="w-full rounded-3xl pt-6 [clip-path:inset(0_round_1.5rem)]">
                         <CylinderCarousel
                             variant="convex"
-                            itemSize={280}
+                            itemSize={340}
                             fixedItemSize
                             visibleItems={3}
                             height={280}
+                            arc={90}
                             dragSpeed={0.65}
                             wheelSpeed={0.65}
                             autoRotate
@@ -79,7 +80,7 @@ const MainBody = () => {
                             {projectList.map((project) => (
                                 <Card
                                     key={project.id}
-                                    className="absolute left-1/2 top-1/2 flex h-[65%] w-full -translate-x-1/2 -translate-y-1/2 flex-col justify-center overflow-hidden rounded-xl text-center"
+                                    className="absolute left-1/2 top-1/2 flex h-[54%] w-full -translate-x-1/2 -translate-y-1/2 flex-col justify-center overflow-hidden rounded-xl text-center"
                                 >
                                     <CardHeader className="px-4 pb-2 pt-5">
                                         <CardTitle className="text-base font-bold leading-tight sm:text-xl">
