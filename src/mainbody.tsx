@@ -62,7 +62,7 @@ const MainBody = () => {
                 <h1 className="text-3xl font-bold py-10">
                     Projects at a glance
                 </h1>
-                <div className="mx-auto w-full max-w-6xl px-6">
+                <div className="w-full">
                     <div className="w-full rounded-3xl pt-6 [clip-path:inset(0_round_1.5rem)]">
                         <CylinderCarousel
                             variant="convex"
