@@ -19,7 +19,7 @@ const Header = () => {
             <div className="w-full border-b border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950">
                 <div className="flex w-full flex-col items-center gap-2 px-6 py-3 sm:h-14 sm:flex-row sm:justify-between sm:gap-0 sm:py-0">
                     <h1 className="text-2xl font-bold whitespace-nowrap sm:text-3xl">Adriel Adasa</h1>
-                    <nav className="flex items-center gap-0.5">
+                    <nav className="flex items-center gap-3">
                         <Link to="/" aria-current={location.pathname === "/" ? "page" : undefined}>
                             <Button
                                 variant="ghost"
