@@ -5,8 +5,10 @@ import {
     CardHeader,
     CardTitle,
 } from "@/components/ui/card"
+import { useTheme } from "@/components/theme-provider"
 
 const MainBody = () => {
+    const { gradient } = useTheme()
     const experience = [
         { id: 1, role: "IT Infrastructure Analyst", location: "Surrey", workplace: "Canada Revenue Agency", dates: "August 2026 - Present" }
     ];
@@ -40,7 +42,7 @@ const MainBody = () => {
                 <div className="max-w-2xl text-left">
                     {experience.map((exp) => (
                         <>
-                            <p className="text-sm text-neutral-500 dark:text-neutral-300 pt-6">{exp.dates}</p>
+                            <p className={`text-sm ${gradient ? "text-neutral-700" : "text-neutral-500"} dark:text-neutral-300 pt-6`}>{exp.dates}</p>
                             <p><span className="font-bold">{exp.workplace}, {exp.location}</span> - {exp.role}</p>
                         </>
                     ))}
@@ -51,7 +53,7 @@ const MainBody = () => {
                 <div className="max-w-2xl text-left">
                     {education.map((educ) => (
                         <>
-                            <p className="text-sm text-neutral-500 dark:text-neutral-300 pt-6">{educ.dates}</p>
+                            <p className={`text-sm ${gradient ? "text-neutral-700" : "text-neutral-500"} dark:text-neutral-300 pt-6`}>{educ.dates}</p>
                             <p><span className="font-bold">{educ.name}, {educ.location}</span> - {educ.major}</p>
                             <p className="text-xs text-neutral-500 dark:text-neutral-300">{educ.bonus}</p>
                         </>
@@ -68,8 +70,8 @@ const MainBody = () => {
                             variant="convex"
                             itemSize={340}
                             fixedItemSize
-                            visibleItems={3}
-                            height={280}
+                            visibleItems={5}
+                            height={300}
                             arc={90}
                             dragSpeed={0.65}
                             wheelSpeed={0.65}
@@ -80,7 +82,7 @@ const MainBody = () => {
                             {projectList.map((project) => (
                                 <Card
                                     key={project.id}
-                                    className="absolute left-1/2 top-1/2 flex h-[54%] w-full -translate-x-1/2 -translate-y-1/2 flex-col justify-center overflow-hidden rounded-xl text-center"
+                                    className={`${gradient ? "bg-white/50 dark:bg-zinc-950/50" : ""} absolute left-1/2 top-1/2 flex h-[54%] w-full -translate-x-1/2 -translate-y-1/2 flex-col justify-center overflow-hidden rounded-xl text-center`}
                                 >
                                     <CardHeader className="px-4 pb-2 pt-5">
                                         <CardTitle className="text-base font-bold leading-tight sm:text-xl">

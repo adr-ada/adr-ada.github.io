@@ -5,8 +5,10 @@ import {
     CardHeader,
     CardTitle,
 } from "@/components/ui/card"
+import { useTheme } from "@/components/theme-provider"
 
 const Projects = () => {
+    const { gradient } = useTheme()
     const projectList = [
         { id: 1, name: "DNA-PAINT protein Localization Analysis", description: "Developed an unsupervised ML pipeline in MATLAB to classify cell types from 3D DNA-Paint localization data using t-SNE and k-means clustering. Engineered 240-dimensional features from point cloud geometry, used spatial tiling to grow a 16-cell dataset into 1,024 samples, and applied t-SNE plus k-means clustering to identify cell-type groupings." },
         { id: 2, name: "PitchPal", description: "An AI-powered web app that generates pitch decks, logos, narration, and PowerPoint exports from startup details. Integrated Gemini, ElevenLabs, Supabase, and pptxGenJs into a polished Reach, TypeScript, and Vite app built for StormHacks 2025." },
@@ -28,7 +30,7 @@ const Projects = () => {
                 {projectList.map((project) => (
                     <Card
                         key={project.id}
-                        className="min-h-[460px] w-full grid grid-rows-[120px_auto]"
+                        className={`${gradient ? "bg-white/50 dark:bg-zinc-950/50" : ""} min-h-[460px] w-full grid grid-rows-[120px_auto]`}
                     >
                         <CardHeader>
                             <CardTitle className="text-2xl font-bold">
